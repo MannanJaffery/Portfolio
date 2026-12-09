@@ -54,6 +54,11 @@ const t = {
   leaflet: { name: "Leaflet", icon: "/tech/leaflet.svg" },
   posthog: { name: "PostHog", icon: "/tech/posthog.svg" },
   tensorflow: { name: "TensorFlow", icon: "/tech/tensorflow.svg" },
+  pytorch: { name: "PyTorch", icon: "/tech/pytorch.svg" },
+  opencv: { name: "OpenCV", icon: "/tech/opencv.svg" },
+  mediapipe: { name: "MediaPipe", icon: "/tech/mediapipe.svg" },
+  scikitlearn: { name: "scikit-learn", icon: "/tech/scikitlearn.svg" },
+  streamlit: { name: "Streamlit", icon: "/tech/streamlit.svg" },
   git: { name: "Git", icon: "/tech/git.svg" },
   github: {
     name: "GitHub",

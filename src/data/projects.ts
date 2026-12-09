@@ -28,6 +28,8 @@ export interface Project {
   deepDive?: DeepDiveTab[];
   /** Appears in the homepage featured strip. */
   featured?: boolean;
+  /** Optional extra screenshots shown on the detail page. */
+  gallery?: { src: string; alt: string; caption: string }[];
 }
 
 export const projects: Project[] = [
@@ -117,6 +119,51 @@ export const projects: Project[] = [
     ],
     techStack: [t.nextjs, t.react, t.typescript, t.tailwindcss, t.fastapi, t.supabase, t.langchain, t.agno, t.stripe, t.maplibre, t.posthog],
     liveLink: "https://orbitlabx.com",
+    featured: true,
+  },
+  {
+    slug: "guitar-chord-recognition",
+    name: "Guitar Chord Recognition",
+    imgSrc: "/projects/guitar-chord-recognition.jpg",
+    category: "AI",
+    role: "Solo project · ML and computer vision · Nov – Dec 2026",
+    description:
+      "Real-time guitar chord recognition from a webcam and a microphone, built on fretboard geometry and audio chromagrams instead of raw pixels.",
+    about:
+      "The first version was a single image CNN. It scored 93.7% on a public test set and 0 of 4 on a real webcam, because it had learned the room and the lighting instead of finger positions. I rebuilt it as a pipeline: find the fretboard, map each fingertip to a string and fret, and classify the chord from that tab. A separate audio model reads a harmonic chromagram from the microphone, and the two are fused live in an app deployed on Streamlit Cloud.",
+    features: [
+      "Geometry-first vision: a ResNet-18 heatmap model (NeckNet) finds the fretboard corners, and a homography maps fingertips to string and fret positions",
+      "Chord classifier on fingertip tab coordinates, with an open-position gate and a novelty filter that refuses unfamiliar hand shapes: 79.1% on unseen takes (leave-one-take-out over 28 takes)",
+      "Audio mode: a 50-dimension harmonic chromagram with a random forest, 86.3% on my own recordings and 85.9% across 7 guitarists",
+      "Fretboard detector at 85.8% to 87.5% IoU on a held-out take",
+      "Live late fusion of both streams, with a switchable video and audio mode",
+      "Recording and labelling tools for my own dataset, plus unit tests for the geometry and audio pipelines",
+    ],
+    gallery: [
+      {
+        src: "/projects/guitar/vision-c.jpg",
+        alt: "Vision mode detecting the chord C",
+        caption: "Vision mode: chord C, with the fretboard and fingertip positions tracked",
+      },
+      {
+        src: "/projects/guitar/vision-d.jpg",
+        alt: "Vision mode detecting the chord D",
+        caption: "Vision mode: chord D at 98%, fingertips mapped to string and fret",
+      },
+      {
+        src: "/projects/guitar/audio-c.jpg",
+        alt: "Audio mode detecting the chord C",
+        caption: "Audio mode: chord C from the harmonic chromagram",
+      },
+      {
+        src: "/projects/guitar/audio-am.jpg",
+        alt: "Audio mode detecting the chord A minor",
+        caption: "Audio mode: A minor, separated from A major by pitch-class energy",
+      },
+    ],
+    techStack: [t.python, t.pytorch, t.opencv, t.mediapipe, t.scikitlearn, t.streamlit],
+    liveLink: "https://guitar-chord-recognition-wh6zytee5xy6j6pqgneznb.streamlit.app/",
+    githubLink: "https://github.com/MannanJaffery/Guitar-Chord-Recognition",
     featured: true,
   },
   {

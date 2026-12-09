@@ -96,6 +96,26 @@ const ProjectDetail = () => {
             ))}
           </ul>
         </FadeIn>
+        {project.gallery && project.gallery.length > 0 && (
+          <FadeIn delay={0.4}>
+            <h2 className="mb-4 text-xl font-light tracking-tight sm:text-2xl">Screenshots</h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {project.gallery.map((shot) => (
+                <figure key={shot.src} className="flex flex-col gap-2">
+                  <img
+                    className="rounded-lg border border-border border-dashed w-full aspect-video object-cover"
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                  />
+                  <figcaption className="px-1 text-sm font-light text-muted-foreground">
+                    {shot.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </FadeIn>
+        )}
         {project.deepDive && (
           <FadeIn delay={0.4}>
             <h2 className="mb-4 text-xl font-light tracking-tight sm:text-2xl">Deep Dive</h2>
