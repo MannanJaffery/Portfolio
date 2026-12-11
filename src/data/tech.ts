@@ -46,6 +46,8 @@ const t = {
   docker: { name: "Docker", icon: "/tech/docker.svg" },
   kubernetes: { name: "Kubernetes", icon: "/tech/kubernetes.svg" },
   githubactions: { name: "GitHub Actions", icon: "/tech/githubactions.svg" },
+  jenkins: { name: "Jenkins", icon: "/tech/jenkins.svg" },
+  qdrant: { name: "Qdrant", icon: "/tech/qdrant.svg" },
   nginx: { name: "Nginx", icon: "/tech/nginx.svg" },
   playwright: { name: "Playwright", icon: "/tech/playwright.svg" },
   selenium: { name: "Selenium", icon: "/tech/selenium.svg" },
