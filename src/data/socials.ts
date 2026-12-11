@@ -9,7 +9,7 @@ export const profile = {
   name: "Syed Muhammad Abdul Mannan",
   shortName: "Mannan",
   handle: "@mannanjaffery",
-  title: "Full Stack & AI Engineer",
+  title: "AI & Full-Stack Engineer",
   location: "Islamabad, Pakistan",
   email: "abdulmannan5497@gmail.com",
   github: "MannanJaffery",
