@@ -167,6 +167,116 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    slug: "ideon",
+    name: "Ideon",
+    imgSrc: "/projects/ideon.jpg",
+    category: "AI",
+    role: "Team project (2 members) · RAG, Docker and Kubernetes · Dec 2026",
+    description:
+      "A multi-agent platform that grades a project idea GO, PIVOT or NO-GO from retrieved evidence, built as nine services on Docker and Kubernetes with full CI/CD.",
+    about:
+      "Ideon takes a project idea and returns one of four verdicts with the evidence behind it. Language models only produce evidence-cited scores. A deterministic rules engine with no LLM in it turns those scores into the verdict, so the same input always gives the same output. The evidence comes from a knowledge base of 2,740 cards from Hacker News, GitHub, Product Hunt and Y Combinator, searched with hybrid BM25 and vector retrieval. Most of the work was systems work: splitting fourteen modules into nine services, containerising them, deploying them to Kubernetes and gating every change with tests and evaluation. I built it with a teammate and with AI coding assistants, which the repo logs openly. My areas were the architecture, the verdict engine and orchestrator, the React UI, the fine-tuning and human-reviewed labels, and verifying the Kubernetes and Jenkins deployment. The split of work is in the repo's contribution table.",
+    features: [
+      "Hybrid RAG: BM25 and Qdrant vectors fused with reciprocal rank fusion and reranked, scoring Recall@5 0.90 and MRR@5 0.81 over 30 queries on the 2,740-card snapshot, enforced as a CI regression gate",
+      "Multi-agent reasoning: Ideator, Gap Analyst and Skeptic agents, six cited dimension scorers and a critic, with input and output rails and clearly labelled offline fallbacks",
+      "Deterministic verdict engine: four hard gates, a weighted score, thresholds read from a ConfigMap and a 14-run sensitivity check, unit-tested with no LLM in the loop",
+      "Docker: ten non-root images with health checks, tagged by commit SHA, plus a Compose stack with health-gated start order and a volume for every piece of state",
+      "Kubernetes: 13 workloads and 14 pods in one namespace, with zero-downtime rolling updates, probes, an autoscaler on the gateway, StatefulSets for Postgres and Qdrant, and CronJobs for the data scouts",
+      "Network isolation: a default-deny NetworkPolicy with one internet exit, where 10 of 10 policy checks pass on a real cluster",
+      "CI/CD: GitHub Actions gates every pull request, including a Trivy scan of all ten images, and Jenkins builds, deploys, smoke-tests and evaluates main",
+      "Observability: step-level traces, cost and latency, per-run budgets that pause for approval, and drift reports after each data refresh",
+    ],
+    gallery: [
+      {
+        src: "/projects/ideon/kubernetes-topology.jpg",
+        alt: "Kubernetes topology of the Ideon namespace",
+        caption: "Kubernetes topology: deployments, StatefulSets, CronJobs, config and NetworkPolicy",
+      },
+      {
+        src: "/projects/ideon/cicd-pipeline.jpg",
+        alt: "CI/CD pipeline with GitHub Actions and Jenkins",
+        caption: "CI/CD: GitHub Actions gates pull requests, Jenkins delivers main to the cluster",
+      },
+      {
+        src: "/projects/ideon/networkpolicy-checks.jpg",
+        alt: "NetworkPolicy checks all passing",
+        caption: "NetworkPolicy checks: 10 of 10 pass, and only the tool layer reaches the internet",
+      },
+      {
+        src: "/projects/ideon/retrieval-eval.jpg",
+        alt: "Retrieval baseline output",
+        caption: "Retrieval baseline: Recall@5 0.90 and MRR@5 0.81, used as a build gate",
+      },
+      {
+        src: "/projects/ideon/verdict-card.jpg",
+        alt: "Ideon verdict card",
+        caption: "A verdict card: hard gates, six dimension scores and linked evidence",
+      },
+    ],
+    deepDive: [
+      {
+        id: "rag",
+        label: "RAG",
+        title: "Hybrid retrieval over a public evidence base",
+        summary:
+          "Every verdict cites retrieved evidence, so retrieval quality is measured instead of assumed.",
+        points: [
+          "2,740 evidence cards from Hacker News, GitHub, Product Hunt and Y Combinator, gathered by scheduled scout jobs through official APIs, with robots.txt honoured",
+          "BM25 and dense vectors are fused with reciprocal rank fusion (k = 60), then the top 30 go to a lexical reranker, with a cross-encoder available as an option",
+          "Qdrant serves the vector side, with a persisted index as a fallback when it is unreachable",
+          "Recall@5 0.90 and MRR@5 0.81 on 30 queries; the build fails if Recall@5 drops below 0.88",
+          "Stated limits: the numbers use a hashed bag-of-words embedder, and I did not run ablations against vector-only or keyword-only search",
+        ],
+      },
+      {
+        id: "docker",
+        label: "Docker",
+        title: "Ten images, built to be run anywhere",
+        summary:
+          "One Dockerfile per deployable unit, with the same images used locally, in CI and in the cluster.",
+        points: [
+          "Python services use multi-stage builds on python:3.12-slim; the React UI is built with Node and served by unprivileged nginx",
+          "Everything runs as a non-root user and every image declares a HEALTHCHECK",
+          "Images are tagged by commit SHA, never a floating tag, and a dirty working tree gets a -dirty suffix",
+          "Compose stack with Postgres 16, Redis 7 and Qdrant, health-gated start order, named volumes for all state and host ports bound to localhost",
+          "A separate evaluation image runs the regression gate the same way in CI, in Jenkins and as a Kubernetes Job",
+        ],
+      },
+      {
+        id: "kubernetes",
+        label: "Kubernetes",
+        title: "Thirteen workloads in one namespace",
+        summary:
+          "The cluster layout enforces the architecture's rules instead of only describing them.",
+        points: [
+          "Rolling updates with maxUnavailable 0, so a bad image never becomes Ready and the old pods keep serving",
+          "Readiness and liveness probes on every service, and a HorizontalPodAutoscaler on the gateway from 2 to 5 replicas",
+          "Postgres and Qdrant as StatefulSets, volume claims for the knowledge base, traces and run state, and CronJobs for the scouts with concurrency forbidden",
+          "Default-deny NetworkPolicy: only the tool layer can reach the internet, and the UI can reach only the gateway, verified by a script",
+          "Pod hardening with non-root users, a seccomp profile, dropped capabilities and no privilege escalation; thresholds live in ConfigMaps and secrets are generated at deploy time, never committed",
+          "A rollback demo deploys a deliberately broken image, shows it never becomes Ready, then restores the previous one with rollout undo",
+        ],
+      },
+      {
+        id: "cicd",
+        label: "CI/CD",
+        title: "Gates before merge, delivery after",
+        summary:
+          "Two pipelines with separate jobs: GitHub Actions protects main, Jenkins delivers it.",
+        points: [
+          "GitHub Actions runs lint, type checks, service tests, the retrieval and verdict evaluation gates, UI tests and a build",
+          "A matrix builds all ten images and runs Trivy, failing on any critical vulnerability that has a fix",
+          "kubeconform validates every Kubernetes manifest in strict mode",
+          "Jenkins builds and tags by SHA, pushes to a registry, deploys with kubectl, waits on every rollout, smoke-tests the cluster and runs the nightly evaluation, with a rollback step on failure",
+          "Getting Jenkins green surfaced three real bugs: an outdated base image, a Debian package with no Docker CLI, and scripts committed without the executable bit",
+        ],
+      },
+    ],
+    techStack: [t.python, t.fastapi, t.react, t.typescript, t.postgresql, t.redis, t.qdrant, t.docker, t.kubernetes, t.jenkins, t.githubactions],
+    githubLink: "https://github.com/MannanJaffery/Ideon",
+    featured: true,
+  },
+  {
     slug: "bbdc-slot-finder",
     name: "BBDC Slot Finder",
     imgSrc: "/projects/bbdc-slot-finder.jpg",
